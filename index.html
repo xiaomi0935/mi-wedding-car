@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米婚车专属定制 - 颜色选择</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "MiSans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-top: 50px;
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            color: #ff6700; /* 小米橙 */
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6700;
+            box-shadow: 0 0 0 2px rgba(255, 103, 0, 0.1);
+        }
+
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .color-option {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .color-option.active {
+            border-color: #ff6700;
+            background-color: rgba(255, 103, 0, 0.05);
+        }
+
+        .color-option:hover {
+            border-color: #ff6700;
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #eee;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6700;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #e55a00;
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            display: none;
+        }
+
+        #result h3 {
+            color: #ff6700;
+            margin-bottom: 10px;
+        }
+
+        .error {
+            color: #ff4444;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 响应式适配 - 手机端友好 */
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 20px;
+                padding: 15px;
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .color-option {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>小米婚车专属定制</h1>
+            <p>选择心仪的车型、颜色，打造专属婚车车队</p>
+        </header>
+
+        <form id="weddingCarForm">
+            <!-- 车型选择 -->
+            <div class="form-group">
+                <label for="carModel">选择车型</label>
+                <select id="carModel" class="form-control" required>
+                    <option value="">-- 请选择车型 --</option>
+                    <option value="SU7">SU7</option>
+                    <option value="YU7">YU7</option>
+                </select>
+                <div class="error" id="modelError">请选择车型</div>
+            </div>
+
+            <!-- 颜色选择 -->
+            <div class="form-group">
+                <label>选择颜色（选几辆需对应选几个颜色）</label>
+                <div class="color-options" id="colorOptions">
+                    <!-- SU7颜色（含璀璨洋红、红色琉璃方糖） -->
+                    <div class="color-option" data-model="SU7" data-color="海湾蓝">
+                        <span class="color-dot" style="background-color: #1E88E5;"></span>
+                        <span>海湾蓝</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="熔岩橙">
+                        <span class="color-dot" style="background-color: #FF5722;"></span>
+                        <span>熔岩橙</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="雅灰">
+                        <span class="color-dot" style="background-color: #9E9E9E;"></span>
+                        <span>雅灰</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="霞光紫">
+                        <span class="color-dot" style="background-color: #9C27B0;"></span>
+                        <span>霞光紫</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="橄榄绿">
+                        <span class="color-dot" style="background-color: #4CAF50;"></span>
+                        <span>橄榄绿</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="寒武岩灰">
+                        <span class="color-dot" style="background-color: #607D8B;"></span>
+                        <span>寒武岩灰</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="珍珠白">
+                        <span class="color-dot" style="background-color: #FFFFFF; border-color: #ccc;"></span>
+                        <span>珍珠白</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="钻石黑">
+                        <span class="color-dot" style="background-color: #000000;"></span>
+                        <span>钻石黑</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="璀璨洋红">
+                        <span class="color-dot" style="background-color: #FF0080;"></span>
+                        <span>璀璨洋红</span>
+                    </div>
+                    <div class="color-option" data-model="SU7" data-color="琉璃方糖">
+                        <span class="color-dot" style="background-color: #FF0000;"></span>
+                        <span>琉璃方糖（红）</span>
+                    </div>
+
+                    <!-- YU7颜色 -->
+                    <div class="color-option" data-model="YU7" data-color="钛金属">
+                        <span class="color-dot" style="background-color: #71797E;"></span>
+                        <span>钛金属</span>
+                    </div>
+                    <div class="color-option" data-model="YU7" data-color="鎏金粉">
+                        <span class="color-dot" style="background-color: #FF80AB;"></span>
+                        <span>鎏金粉</span>
+                    </div>
+                    <div class="color-option" data-model="YU7" data-color="丹霞紫">
+                        <span class="color-dot" style="background-color: #8E24AA;"></span>
+                        <span>丹霞紫</span>
+                    </div>
+                </div>
+                <div class="error" id="colorError">请选择与车辆数量匹配的颜色数量</div>
+            </div>
+
+            <!-- 数量选择 -->
+            <div class="form-group">
+                <label for="carCount">车辆数量</label>
+                <input type="number" id="carCount" class="form-control" min="1" placeholder="至少1辆，如6辆" required>
+                <div class="error" id="countError">请输入有效数量（至少1辆）</div>
+            </div>
+
+            <!-- 婚期选择 -->
+            <div class="form-group">
+                <label for="weddingDate">婚期</label>
+                <input type="date" id="weddingDate" class="form-control" required>
+                <div class="error" id="dateError">请选择有效婚期（不能早于今日）</div>
+            </div>
+
+            <button type="submit">确认我的婚车选择</button>
+        </form>
+
+        <!-- 结果展示 -->
+        <div id="result">
+            <h3>✅ 您的婚车定制信息</h3>
+            <p><strong>车型：</strong><span id="resultModel"></span></p>
+            <p><strong>颜色组合：</strong><span id="resultColor"></span></p>
+            <p><strong>车辆数量：</strong><span id="resultCount"></span> 辆</p>
+            <p><strong>婚期：</strong><span id="resultDate"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 核心元素获取
+            const carModelSelect = document.getElementById('carModel');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const carCountInput = document.getElementById('carCount');
+            const form = document.getElementById('weddingCarForm');
+            const result = document.getElementById('result');
+            
+            // 婚期限制：只能选今天及以后的日期
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('weddingDate').min = today;
+
+            // 1. 车型切换：只显示对应车型的颜色
+            carModelSelect.addEventListener('change', function() {
+                const selectedModel = this.value;
+                // 重置所有颜色选项
+                colorOptions.forEach(option => {
+                    option.style.display = 'none';
+                    option.classList.remove('active');
+                });
+                document.getElementById('colorError').style.display = 'none';
+
+                // 显示当前车型的颜色
+                if (selectedModel) {
+                    document.querySelectorAll(`.color-option[data-model="${selectedModel}"]`).forEach(option => {
+                        option.style.display = 'flex';
+                    });
+                }
+            });
+
+            // 2. 颜色多选：点击切换选中/取消状态
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    document.getElementById('colorError').style.display = 'none';
+                });
+            });
+
+            // 3. 表单提交验证与结果展示
+            form.addEventListener('submit', function(e) {
+                e.preventDefault(); // 阻止页面刷新
+                
+                // 获取用户输入值
+                const selectedModel = carModelSelect.value;
+                const selectedColors = Array.from(document.querySelectorAll('.color-option.active')).map(opt => opt.dataset.color);
+                const carCount = parseInt(carCountInput.value);
+                const weddingDate = document.getElementById('weddingDate').value;
+                
+                let hasError = false; // 错误标记
+
+                // 验证车型
+                if (!selectedModel) {
+                    document.getElementById('modelError').style.display = 'block';
+                    hasError = true;
+                } else {
+                    document.getElementById('modelError').style.display = 'none';
+                }
+
+                // 验证数量
+                if (isNaN(carCount) || carCount < 1) {
+                    document.getElementById('countError').style.display = 'block';
+                    hasError = true;
+                } else {
+                    document.getElementById('countError').style.display = 'none';
+                    // 验证颜色数量是否匹配
+                    if (selectedColors.length !== carCount) {
+                        document.getElementById('colorError').style.display = 'block';
+                        hasError = true;
+                    } else {
+                        document.getElementById('colorError').style.display = 'none';
+                    }
+                }
+
+                // 验证婚期
+                if (!weddingDate || weddingDate < today) {
+                    document.getElementById('dateError').style.display = 'block';
+                    hasError = true;
+                } else {
+                    document.getElementById('dateError').style.display = 'none';
+                }
+
+                // 无错误则展示结果
+                if (!hasError) {
+                    // 格式化日期为中文格式（如2026年2月10日）
+                    const formattedDate = new Date(weddingDate).toLocaleDateString('zh-CN', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    
+                    // 填充结果
+                    document.getElementById('resultModel').textContent = selectedModel;
+                    document.getElementById('resultColor').textContent = selectedColors.join('、');
+                    document.getElementById('resultCount').textContent = carCount;
+                    document.getElementById('resultDate').textContent = formattedDate;
+                    
+                    // 显示结果并平滑滚动到结果区
+                    result.style.display = 'block';
+                    result.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
